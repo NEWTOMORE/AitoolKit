@@ -7,6 +7,14 @@ All Python tools share a single environment (`<InstallDir>\tools\shared_env`) ma
 
 ---
 
+## Screenshots
+
+| AI Toolkit Hub | Model Library | Hardware & Resource Manager |
+| :---: | :---: | :---: |
+| ![AI Toolkit Hub](docs/screenshots/aitoolkit-hub.png) | ![Model Library](docs/screenshots/aitoolkit-models.png) | ![Hardware Manager](docs/screenshots/aitoolkit-hardware.png) |
+
+---
+
 ## Quick Install (Windows 10 / 11 — Release Build)
 
 1. Download **`AitoolKit-v0.1.1-win64.rar`** from the [Releases](https://github.com/NEWTOMORE/AitoolKit/releases) page.
