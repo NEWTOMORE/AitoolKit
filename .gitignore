@@ -1,0 +1,48 @@
+# AI Models & Weights (never commit)
+models/
+tools/realesrgan/models/
+*.gguf
+*.safetensors
+*.ckpt
+*.onnx
+*.pt
+*.pth
+*.bin
+*.param
+*.pb
+*.tflite
+*.h5
+
+# Python Virtual Environments & Embedded Runtimes
+tools/shared_env/
+tools/story_voice_env/
+tools/python/
+tools/uv_tools/
+tools/uv_cache/
+venv/
+.venv/
+
+# Prebuilt Third-Party Vulkan / Windows Binaries
+tools/llama_vulkan/
+tools/sd_vulkan/
+tools/realesrgan/
+bin/*.exe
+*.dll
+
+# Local User State / Databases / Secrets
+config/memory.db
+config/memory.db-*
+config/projects.json
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+
+# Python & OS Caches
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "C:\\AI_Toolkit\\bin\\ai-blender-mcp.bat",
+      "args": []
+    },
+    "ai-toolkit": {
+      "command": "C:\\AI_Toolkit\\bin\\ai-toolkit-mcp.bat",
+      "args": []
+    }
+  }
+}
