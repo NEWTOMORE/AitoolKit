@@ -2383,7 +2383,7 @@ class AIToolkitGUI:
         self._append_user_turn(f"You  ({op})", f"Input image: {img}", copy_payload=img)
         self._clear_prompt_input()
         self.clear_attachment()
-        cmd = ["cmd", "/c", os.path.join(BIN_DIR, bat), img]
+        cmd = ["cmd", "/c", "call", os.path.join(BIN_DIR, bat), img]
 
         def _after(code: int, lines: list[str]) -> None:
             if code == 0:
@@ -2405,7 +2405,7 @@ class AIToolkitGUI:
         if not messagebox.askyesno("Download Model", f"Download gemma-4-E4B-it-heretic.Q4_K_M.gguf (~4.97 GB)?"):
             return
         self._append_user_turn("You  (Download Gemma 4 E4B Heretic)", "Download / resume gemma-4-E4B-it-heretic.Q4_K_M.gguf (~4.97 GB)")
-        cmd = ["cmd", "/c", os.path.join(BIN_DIR, "ai-fast-dl.bat"), HERETIC_URL, HERETIC_PATH, "--workers", "16", "--chunk-mb", "2.0"]
+        cmd = [PYTHON_EXE, os.path.join(TOOLS_DIR, "fast_download.py"), HERETIC_URL, HERETIC_PATH, "--workers", "16", "--chunk-mb", "2.0"]
         self._run_async(
             "Download Gemma 4 E4B Heretic",
             [cmd],

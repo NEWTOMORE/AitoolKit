@@ -13,7 +13,7 @@ mcp = FastMCP("ai-toolkit")
 
 def _run_bat(script_name: str, args: list[str] | None = None) -> str:
     """Run a toolkit batch script and return combined output."""
-    cmd = ["cmd", "/c", os.path.join(BIN_DIR, script_name)]
+    cmd = ["cmd", "/c", "call", os.path.join(BIN_DIR, script_name)]
     if args:
         cmd.extend(args)
     result = subprocess.run(

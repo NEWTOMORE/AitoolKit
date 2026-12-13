@@ -40,7 +40,7 @@ def pick_image() -> str:
 
 def run_bat(name: str, args: list[str] | None = None) -> None:
     """Run a batch file inside BIN_DIR and stream output."""
-    cmd = ["cmd", "/c", os.path.join(BIN_DIR, name)]
+    cmd = ["cmd", "/c", "call", os.path.join(BIN_DIR, name)]
     if args:
         cmd.extend(args)
     print()

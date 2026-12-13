@@ -1,12 +1,12 @@
 ﻿<#
 .SYNOPSIS
-    AI Toolkit v0.1.0 - Portable Windows Installer (No AI Models Bundled)
+    AI Toolkit v0.1.1 - Portable Windows Installer (No AI Models Bundled)
 #>
 
 $ErrorActionPreference = "Stop"
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  AI Toolkit v0.1.0 - Portable Windows Installer" -ForegroundColor Cyan
+Write-Host "  AI Toolkit v0.1.1 - Portable Windows Installer" -ForegroundColor Cyan
 Write-Host "  (No AI Models Bundled - Download models on demand)" -ForegroundColor DarkCyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -142,7 +142,7 @@ try {
 
 Write-Host "[8/8] Verifying installation (ai-status.bat)..." -ForegroundColor Yellow
 Write-Host ""
-& cmd /c "`"$(Join-Path $binDir 'ai-status.bat')`""
+& cmd /c call (Join-Path $binDir 'ai-status.bat')
 
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green

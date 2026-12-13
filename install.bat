@@ -1,6 +1,11 @@
 @echo off
 setlocal
-echo Launching AI Toolkit v0.1.0 Installer...
+if not exist "%~dp0install.ps1" (
+  echo [ERROR] Please EXTRACT the .rar archive to a folder first before running install.bat!
+  pause
+  exit /b 1
+)
+echo Launching AI Toolkit v0.1.1 Installer...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1"
 set "ERR=%ERRORLEVEL%"
 echo.

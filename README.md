@@ -9,7 +9,7 @@ All Python tools share a single environment (`<InstallDir>\tools\shared_env`) ma
 
 ## Quick Install (Windows 10 / 11 — Release Build)
 
-1. Download **`AitoolKit-v0.1.0-win64.rar`** from the [Releases](https://github.com/NEWTOMORE/AitoolKit/releases) page.
+1. Download **`AitoolKit-v0.1.1-win64.rar`** from the [Releases](https://github.com/NEWTOMORE/AitoolKit/releases) page.
 2. Extract it to your preferred folder (for example `C:\AI_Toolkit` or `D:\AI_Toolkit`).
 3. Double-click **`install.bat`**.
    - Lets you confirm or change the install location.

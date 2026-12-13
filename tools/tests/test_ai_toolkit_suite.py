@@ -429,7 +429,7 @@ class Test08CreativeToolsAndDiagnostics(unittest.TestCase):
         self.assertIn("not found", res_stt["error"].lower())
 
         res_status = subprocess.run(
-            ["cmd", "/c", os.path.join(BIN_DIR, "ai-status.bat")],
+            ["cmd", "/c", "call", os.path.join(BIN_DIR, "ai-status.bat")],
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15,
         )
         self.assertEqual(res_status.returncode, 0)
