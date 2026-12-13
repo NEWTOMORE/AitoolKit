@@ -1,22 +1,23 @@
 @echo off
 setlocal
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
 if "%~1"=="" (
   echo Usage: ai-upscale "C:\path\to\image.png" [optional_output_name.png]
   exit /b 1
 )
 
 set "OUT_DIR=%AI_OUTPUT_DIR%"
-if "%OUT_DIR%"=="" set "OUT_DIR=C:\Users\User X\Downloads"
+if "%OUT_DIR%"=="" set "OUT_DIR=%USERPROFILE%\Downloads"
 if "%OUT_DIR:~-1%"=="\" set "OUT_DIR=%OUT_DIR:~0,-1%"
 if not exist "%OUT_DIR%" mkdir "%OUT_DIR%"
 
-set "EXE=C:\AI_Toolkit\tools\realesrgan\realesrgan-ncnn-vulkan.exe"
+set "EXE=%ROOT%\tools\realesrgan\realesrgan-ncnn-vulkan.exe"
 if not exist "%EXE%" (
-  for /r "C:\AI_Toolkit\tools\realesrgan" %%F in (realesrgan-ncnn-vulkan.exe) do set "EXE=%%F"
+  for /r "%ROOT%\tools\realesrgan" %%F in (realesrgan-ncnn-vulkan.exe) do set "EXE=%%F"
 )
 
 if not exist "%EXE%" (
-  echo [Error] realesrgan-ncnn-vulkan.exe not found yet in C:\AI_Toolkit\tools\realesrgan
+  echo [Error] realesrgan-ncnn-vulkan.exe not found yet in %ROOT%\tools\realesrgan
   exit /b 1
 )
 

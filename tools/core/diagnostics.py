@@ -13,6 +13,16 @@ from typing import Any
 from blender_client import is_blender_connected
 from core.hardware_monitor import _probe_vulkan_devices, run_hardware_scan
 from core.inference_engine import LLAMA_CLI_EXE, LLAMA_SERVER_EXE, smoke_test_model
+from core.paths import (
+    BIN_DIR,
+    MODELS_3D_DIR,
+    MODELS_ROOT_DIR,
+    REALESRGAN_EXE,
+    SD_CLI_EXE,
+    SD_MODEL_DIR,
+    TOOLS_DIR,
+    VOICE_MODEL_DIR,
+)
 from models_hub.registry import list_models, sync_installed_models
 from orchestrator.tool_registry import TOOLS, get_approved_workspaces
 from storage.storage_manager import ensure_storage_layout, get_storage_stats, load_settings
@@ -35,7 +45,7 @@ def run_all_diagnostics(*, include_smoke_test: bool = False, probe_web: bool = T
     settings = load_settings()
 
     # 1. Workspace & Paths
-    req_dirs = [r"C:\AI_Toolkit\bin", r"C:\AI_Toolkit\tools", r"C:\AI_Toolkit\models", paths["root"]]
+    req_dirs = [BIN_DIR, TOOLS_DIR, MODELS_ROOT_DIR, paths["root"]]
     missing_dirs = [d for d in req_dirs if not os.path.isdir(d)]
     checks.append(_check(
         "Application Directories",
@@ -154,7 +164,7 @@ def run_all_diagnostics(*, include_smoke_test: bool = False, probe_web: bool = T
     ))
 
     # 10. Blender 5.2 Integration
-    addon_ok = os.path.isfile(r"C:\AI_Toolkit\tools\blender_mcp\addon.py")
+    addon_ok = os.path.isfile(os.path.join(TOOLS_DIR, "blender_mcp", "addon.py"))
     bl_live = is_blender_connected(timeout=0.8)
     checks.append(_check(
         "Blender 5.2 Integration",
@@ -164,11 +174,11 @@ def run_all_diagnostics(*, include_smoke_test: bool = False, probe_web: bool = T
     ))
 
     # 11. 2D Image & 3D Tools
-    sd_exe = os.path.isfile(r"C:\AI_Toolkit\tools\sd_vulkan\sd-cli.exe")
-    sd_models = glob.glob(r"C:\AI_Toolkit\models\sd\*.safetensors") + glob.glob(r"C:\AI_Toolkit\models\sd\*.gguf")
-    esr_ok = os.path.isfile(r"C:\AI_Toolkit\tools\realesrgan\realesrgan-ncnn-vulkan.exe")
-    depth_ok = os.path.isfile(r"C:\AI_Toolkit\models\3d\depth_anything_v2_small_int8.onnx")
-    u2_ok = os.path.isfile(r"C:\AI_Toolkit\models\3d\u2netp.onnx")
+    sd_exe = os.path.isfile(SD_CLI_EXE)
+    sd_models = glob.glob(os.path.join(SD_MODEL_DIR, "*.safetensors")) + glob.glob(os.path.join(SD_MODEL_DIR, "*.gguf"))
+    esr_ok = os.path.isfile(REALESRGAN_EXE)
+    depth_ok = os.path.isfile(os.path.join(MODELS_3D_DIR, "depth_anything_v2_small_int8.onnx"))
+    u2_ok = os.path.isfile(os.path.join(MODELS_3D_DIR, "u2netp.onnx"))
     checks.append(_check(
         "2D Art, Upscaler, Cutout & Image-to-3D",
         "Creative",
@@ -177,8 +187,8 @@ def run_all_diagnostics(*, include_smoke_test: bool = False, probe_web: bool = T
     ))
 
     # 12. Voice & Music Studio
-    kok_ok = os.path.isfile(r"C:\AI_Toolkit\models\voice\kokoro-v1.0.int8.onnx") and os.path.isfile(r"C:\AI_Toolkit\models\voice\voices-v1.0.bin")
-    bn_ok = os.path.isfile(r"C:\AI_Toolkit\models\voice\indic_tiny_bengali\onnx\vocoder.onnx")
+    kok_ok = os.path.isfile(os.path.join(VOICE_MODEL_DIR, "kokoro-v1.0.int8.onnx")) and os.path.isfile(os.path.join(VOICE_MODEL_DIR, "voices-v1.0.bin"))
+    bn_ok = os.path.isfile(os.path.join(VOICE_MODEL_DIR, "indic_tiny_bengali", "onnx", "vocoder.onnx"))
     try:
         import faster_whisper  # noqa: F401
         fw_lbl = "Installed"

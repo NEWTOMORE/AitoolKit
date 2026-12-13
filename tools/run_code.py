@@ -16,10 +16,11 @@ if hasattr(sys.stderr, "reconfigure"):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blender_client import blender_send, is_blender_connected
-
-LLAMA_EXE = r"C:\AI_Toolkit\tools\llama_vulkan\llama-cli.exe"
-MODEL_DIR = r"C:\AI_Toolkit\models\ollama"
-OUTPUT_DIR = os.environ.get("AI_OUTPUT_DIR") or r"C:\Users\User X\Downloads"
+from core.paths import (
+    DEFAULT_OUTPUT_DIR as OUTPUT_DIR,
+    LLAMA_CLI_EXE as LLAMA_EXE,
+    OLLAMA_MODEL_DIR as MODEL_DIR,
+)
 
 BLENDER_PRELUDE = """import bpy
 import math

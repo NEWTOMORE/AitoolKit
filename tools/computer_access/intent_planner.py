@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 import re
 
+from core.paths import DEFAULT_OUTPUT_DIR as USER_DOWNLOADS
+
 from .computer_manager import ComputerOperation
 from .software_manager import (
     OFFICIAL_SOFTWARE_CATALOG,
@@ -12,8 +14,6 @@ from .software_manager import (
     check_software_ambiguity,
     evaluate_download_source,
 )
-
-USER_DOWNLOADS = r"C:\Users\User X\Downloads"
 
 
 def _is_question_only(text: str) -> bool:

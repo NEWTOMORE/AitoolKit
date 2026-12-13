@@ -1,4 +1,4 @@
-"""Interactive desktop launcher hub for C:\\AI_Toolkit local AI specialists."""
+"""Interactive desktop launcher hub for AI_Toolkit local AI specialists."""
 
 import glob
 import os
@@ -9,11 +9,12 @@ from tkinter import filedialog
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blender_client import is_blender_connected
-
-BIN_DIR = r"C:\AI_Toolkit\bin"
-SD_MODEL_DIR = r"C:\AI_Toolkit\models\sd"
-OLLAMA_MODEL_DIR = r"C:\AI_Toolkit\models\ollama"
-OUTPUT_DIR = r"C:\Users\User X\Downloads"
+from core.paths import (
+    BIN_DIR,
+    DEFAULT_OUTPUT_DIR as OUTPUT_DIR,
+    OLLAMA_MODEL_DIR,
+    SD_MODEL_DIR,
+)
 DREAMSHAPER_URL = "https://huggingface.co/Lykon/DreamShaper/resolve/main/DreamShaper_8_pruned.safetensors"
 DREAMSHAPER_PATH = os.path.join(SD_MODEL_DIR, "DreamShaper_8_pruned.safetensors")
 QWEN7B_URL = "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf"
@@ -38,7 +39,7 @@ def pick_image() -> str:
 
 
 def run_bat(name: str, args: list[str] | None = None) -> None:
-    """Run a batch file inside C:\\AI_Toolkit\\bin and stream output."""
+    """Run a batch file inside BIN_DIR and stream output."""
     cmd = ["cmd", "/c", os.path.join(BIN_DIR, name)]
     if args:
         cmd.extend(args)
@@ -52,7 +53,7 @@ def handle_draw() -> None:
     """Check for a 2D SD checkpoint or offer fast download, then run ai-draw."""
     models = glob.glob(os.path.join(SD_MODEL_DIR, "*.safetensors")) + glob.glob(os.path.join(SD_MODEL_DIR, "*.gguf"))
     if not models:
-        print("\nNo 2D drawing model found in C:\\AI_Toolkit\\models\\sd yet.")
+        print(f"\nNo 2D drawing model found in {SD_MODEL_DIR} yet.")
         ans = input("Download DreamShaper_8_pruned.safetensors (~2.03 GB) with 16x speed now? (y/n): ").strip().lower()
         if ans == "y":
             run_bat("ai-fast-dl.bat", [DREAMSHAPER_URL, DREAMSHAPER_PATH, "--workers", "16", "--chunk-mb", "2.0"])
@@ -82,7 +83,7 @@ def main() -> None:
         blender_state = "[CONNECTED - Live Viewport Control]" if is_blender_connected() else "[Offline - Click 'Connect to MCP server' in Blender]"
         print("========================================================")
         print("   AI TOOLKIT HUB  (100% Free Local AI on Arc A580)")
-        print("   No Cloud Limits | Saves to: C:\\Users\\User X\\Downloads")
+        print(f"   No Cloud Limits | Saves to: {OUTPUT_DIR}")
         print("========================================================")
         print(f"  Blender 5.2 Socket : {blender_state}")
         print(f"  Local Coder Model  : {active_coder_label()}")

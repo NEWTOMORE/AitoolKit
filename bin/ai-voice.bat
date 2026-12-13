@@ -1,3 +1,4 @@
 @echo off
 setlocal
-"C:\AI_Toolkit\tools\shared_env\Scripts\python.exe" "C:\AI_Toolkit\tools\run_voice.py" %*
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
+"%ROOT%\tools\shared_env\Scripts\python.exe" "%ROOT%\tools\run_voice.py" %*

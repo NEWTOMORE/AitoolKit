@@ -13,12 +13,18 @@ import subprocess
 import sys
 from typing import Any
 
+from core.paths import (
+    LLAMA_CLI_EXE,
+    LLAMA_SERVER_EXE,
+    MODELS_3D_DIR,
+    OLLAMA_MODEL_DIR,
+    REALESRGAN_EXE,
+    SD_CLI_EXE,
+    SD_MODEL_DIR,
+    TOOLKIT_ROOT,
+    VOICE_MODEL_DIR,
+)
 from storage.storage_manager import ensure_storage_layout
-
-LLAMA_CLI_EXE = r"C:\AI_Toolkit\tools\llama_vulkan\llama-cli.exe"
-LLAMA_SERVER_EXE = r"C:\AI_Toolkit\tools\llama_vulkan\llama-server.exe"
-SD_CLI_EXE = r"C:\AI_Toolkit\tools\sd_vulkan\sd-cli.exe"
-REALESRGAN_EXE = r"C:\AI_Toolkit\tools\realesrgan\realesrgan-ncnn-vulkan.exe"
 
 RESOURCE_PROFILES: dict[str, dict[str, Any]] = {
     "Low Resource": {
@@ -177,7 +183,7 @@ def run_hardware_scan(*, force_refresh: bool = False) -> dict[str, Any]:
     except Exception:
         pass
 
-    du = shutil.disk_usage(r"C:\AI_Toolkit")
+    du = shutil.disk_usage(TOOLKIT_ROOT)
     drives = []
     for dl in ("C:\\", "D:\\", "E:\\"):
         if os.path.exists(dl):
@@ -223,10 +229,10 @@ def run_hardware_scan(*, force_refresh: bool = False) -> dict[str, Any]:
             "python_exe": sys.executable,
         },
         "model_dirs": {
-            "llm": r"C:\AI_Toolkit\models\ollama",
-            "sd": r"C:\AI_Toolkit\models\sd",
-            "3d": r"C:\AI_Toolkit\models\3d",
-            "voice": r"C:\AI_Toolkit\models\voice",
+            "llm": OLLAMA_MODEL_DIR,
+            "sd": SD_MODEL_DIR,
+            "3d": MODELS_3D_DIR,
+            "voice": VOICE_MODEL_DIR,
         },
         "manual_overrides": {},
         "explanation": (

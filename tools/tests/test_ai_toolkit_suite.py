@@ -1,4 +1,4 @@
-"""Comprehensive real verification suite for C:\\AI_Toolkit (no fake tests)."""
+"""Comprehensive real verification suite for AI_Toolkit (no fake tests)."""
 
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ from core.diagnostics import export_diagnostics_report, run_all_diagnostics
 from core.hardware_monitor import estimate_model_fit, get_live_metrics, run_hardware_scan
 from core.inference_engine import LlamaInferenceEngine, find_matching_mmproj, smoke_test_model
 from core.model_router import select_model_for_turn
+from core.paths import BIN_DIR, OLLAMA_MODEL_DIR, SD_CLI_EXE
 from core.prompt_engine import build_turn_prompts
 from memory.conversation_store import (
     append_message,
@@ -74,7 +75,7 @@ import web_search
 
 class Test01PreservationAndModels(unittest.TestCase):
     def test_checkpoint_and_unmodified_models(self) -> None:
-        ckpts = sorted(glob.glob(r"C:\AI_Toolkit\models\ollama\AI_Toolkit_Memory\backups\checkpoint_*"), reverse=True)
+        ckpts = sorted(glob.glob(os.path.join(OLLAMA_MODEL_DIR, "AI_Toolkit_Memory", "backups", "checkpoint_*")), reverse=True)
         self.assertTrue(ckpts, "Expected Stage 2 checkpoint directory")
         inv_path = os.path.join(ckpts[0], "model_inventory.json")
         self.assertTrue(os.path.isfile(inv_path), "Expected model_inventory.json in checkpoint")
@@ -321,7 +322,7 @@ class Test05HardwareModelsDiscoveryAndRouting(unittest.TestCase):
 
 class Test06LiveInferenceGPUAndCPU(unittest.TestCase):
     def test_real_vulkan_streaming_and_cpu_fallback(self) -> None:
-        gemma_path = r"C:\AI_Toolkit\models\ollama\gemma-4-E4B-it-heretic.Q4_K_M.gguf"
+        gemma_path = os.path.join(OLLAMA_MODEL_DIR, "gemma-4-E4B-it-heretic.Q4_K_M.gguf")
         self.assertTrue(os.path.isfile(gemma_path))
 
         # 1. Live GPU Vulkan0 streaming via persistent LlamaInferenceEngine
@@ -377,7 +378,7 @@ class Test07AgentAndPermissions(unittest.TestCase):
             # Emergency stop cancellation in agent loop
             cancel = threading.Event()
             cancel.set()
-            ag_res = run_agent_loop("List files", model_path=r"C:\AI_Toolkit\models\ollama\gemma-4-E4B-it-heretic.Q4_K_M.gguf", workspace_dir=ws, cancel_event=cancel)
+            ag_res = run_agent_loop("List files", model_path=os.path.join(OLLAMA_MODEL_DIR, "gemma-4-E4B-it-heretic.Q4_K_M.gguf"), workspace_dir=ws, cancel_event=cancel)
             self.assertEqual(ag_res["status"], "cancelled")
 
 
@@ -428,7 +429,7 @@ class Test08CreativeToolsAndDiagnostics(unittest.TestCase):
         self.assertIn("not found", res_stt["error"].lower())
 
         res_status = subprocess.run(
-            ["cmd", "/c", r"C:\AI_Toolkit\bin\ai-status.bat"],
+            ["cmd", "/c", os.path.join(BIN_DIR, "ai-status.bat")],
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15,
         )
         self.assertEqual(res_status.returncode, 0)
@@ -439,7 +440,7 @@ class Test08CreativeToolsAndDiagnostics(unittest.TestCase):
         )
         self.assertEqual(res_chat_help.returncode, 0)
 
-        sd_exe = r"C:\AI_Toolkit\tools\sd_vulkan\sd-cli.exe"
+        sd_exe = SD_CLI_EXE
         if os.path.isfile(sd_exe):
             res_sd = subprocess.run(
                 [sd_exe, "--help"],

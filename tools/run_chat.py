@@ -26,6 +26,7 @@ from core.inference_engine import (
     stream_chat_via_server_url,
 )
 from core.instructions import GLOBAL_SYSTEM_INSTRUCTIONS
+from core.paths import OLLAMA_MODEL_DIR as MODEL_DIR
 from core.prompt_engine import build_turn_prompts
 from memory.conversation_store import (
     append_message,
@@ -54,7 +55,6 @@ from verification.verifier import (
 )
 
 LLAMA_EXE = LLAMA_CLI_EXE
-MODEL_DIR = r"C:\AI_Toolkit\models\ollama"
 DEFAULT_SYSTEM_PROMPT = GLOBAL_SYSTEM_INSTRUCTIONS
 
 

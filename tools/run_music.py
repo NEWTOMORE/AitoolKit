@@ -22,7 +22,8 @@ TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
-OUTPUT_DIR = os.environ.get("AI_OUTPUT_DIR") or r"C:\Users\User X\Downloads"
+from core.paths import DEFAULT_OUTPUT_DIR as OUTPUT_DIR
+
 SAMPLE_RATE = 44100
 
 STYLE_PRESETS: dict[str, dict] = {

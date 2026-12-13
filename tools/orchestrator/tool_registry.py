@@ -12,6 +12,7 @@ from typing import Any, Callable
 
 from computer_access.audit_logger import log_operation, new_op_id
 from computer_access.permission_manager import PermissionManager, check_hard_security_blocks
+from core.paths import TOOLKIT_ROOT
 from storage.storage_manager import load_settings
 from verification.verifier import execute_python_snippet, safe_eval_math
 
@@ -210,8 +211,8 @@ def get_approved_workspaces(workspace_dir: str = "") -> list[str]:
                     roots.append(ap)
     except Exception:
         pass
-    if not roots and os.path.isdir(r"C:\AI_Toolkit"):
-        roots.append(os.path.abspath(r"C:\AI_Toolkit"))
+    if not roots and os.path.isdir(TOOLKIT_ROOT):
+        roots.append(os.path.abspath(TOOLKIT_ROOT))
     return roots
 
 

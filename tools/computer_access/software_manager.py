@@ -9,6 +9,8 @@ import shutil
 import subprocess
 from urllib.parse import urlparse
 
+from core.paths import TOOLKIT_ROOT
+
 TRUSTED_DOMAINS: dict[str, str] = {
     "ollama.com": "Ollama Inc. (Official Website)",
     "github.com/ollama/ollama": "Ollama Official GitHub Repository",
@@ -66,7 +68,7 @@ def check_software_ambiguity(request_text: str) -> str:
 
 def advise_model_for_8gb_vram(model_family: str = "Llama") -> dict:
     """Recommend practical quantizations for Intel Arc A580 8GB + 16GB RAM + existing Gemma 4 E4B."""
-    free_gb = shutil.disk_usage(r"C:\AI_Toolkit").free / (1024 ** 3)
+    free_gb = shutil.disk_usage(TOOLKIT_ROOT).free / (1024 ** 3)
     return {
         "hardware": "Ryzen 5 5500 · Intel Arc A580 8GB VRAM · 16GB RAM",
         "free_ssd_gb": round(free_gb, 1),

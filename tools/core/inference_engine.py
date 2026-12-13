@@ -19,9 +19,7 @@ import urllib.error
 import urllib.request
 from typing import Any, Iterator
 
-LLAMA_SERVER_EXE = r"C:\AI_Toolkit\tools\llama_vulkan\llama-server.exe"
-LLAMA_CLI_EXE = r"C:\AI_Toolkit\tools\llama_vulkan\llama-cli.exe"
-MODEL_DIR = r"C:\AI_Toolkit\models\ollama"
+from core.paths import LLAMA_CLI_EXE, LLAMA_SERVER_EXE, OLLAMA_MODEL_DIR as MODEL_DIR
 
 
 def _pick_free_port(preferred: int = 18080) -> int:

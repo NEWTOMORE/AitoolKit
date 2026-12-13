@@ -19,14 +19,17 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from core.paths import (
+    DEFAULT_OUTPUT_DIR as OUTPUT_DIR,
+    SHARED_ENV_PYTHON as STORY_VOICE_PY,
+    TOOLS_DIR,
+    VOICE_MODEL_DIR as MODEL_DIR,
+)
 from fast_download import download_file
 
-MODEL_DIR = r"C:\AI_Toolkit\models\voice"
-OUTPUT_DIR = os.environ.get("AI_OUTPUT_DIR") or r"C:\Users\User X\Downloads"
 MODEL_PATH = os.path.join(MODEL_DIR, "kokoro-v1.0.int8.onnx")
 VOICES_PATH = os.path.join(MODEL_DIR, "voices-v1.0.bin")
-STORY_VOICE_PY = r"C:\AI_Toolkit\tools\shared_env\Scripts\python.exe"
-STORY_VOICE_SCRIPT = r"C:\AI_Toolkit\tools\run_story_voice.py"
+STORY_VOICE_SCRIPT = os.path.join(TOOLS_DIR, "run_story_voice.py")
 
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx"
 VOICES_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"

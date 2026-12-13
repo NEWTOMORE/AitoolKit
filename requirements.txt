@@ -1,0 +1,16 @@
+pillow
+requests
+httpx
+ddgs
+lxml
+markdown-it-py
+pygments
+pypdf
+huggingface-hub
+numpy
+onnxruntime
+kokoro-onnx
+espeakng-loader
+soundfile
+rembg
+mcp

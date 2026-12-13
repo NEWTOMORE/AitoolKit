@@ -1,3 +1,4 @@
 @echo off
 setlocal
-"C:\AI_Toolkit\tools\shared_env\Scripts\python.exe" "C:\AI_Toolkit\tools\fast_download.py" %*
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
+"%ROOT%\tools\shared_env\Scripts\python.exe" "%ROOT%\tools\fast_download.py" %*

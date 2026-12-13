@@ -1,4 +1,6 @@
 @echo off
-set "UV_TOOL_DIR=C:\AI_Toolkit\tools\uv_tools"
-set "UV_PYTHON_INSTALL_DIR=C:\AI_Toolkit\tools\python"
-"C:\AI_Toolkit\bin\blender-mcp.exe" %*
+setlocal
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
+set "UV_TOOL_DIR=%ROOT%\tools\uv_tools"
+set "UV_PYTHON_INSTALL_DIR=%ROOT%\tools\python"
+"%ROOT%\bin\blender-mcp.exe" %*

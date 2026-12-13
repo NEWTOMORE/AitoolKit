@@ -1,2 +1,4 @@
 @echo off
-"C:\AI_Toolkit\tools\shared_env\Scripts\python.exe" "C:\AI_Toolkit\tools\hub_menu.py"
+setlocal
+for %%I in ("%~dp0..") do set "ROOT=%%~fI"
+"%ROOT%\tools\shared_env\Scripts\python.exe" "%ROOT%\tools\hub_menu.py"

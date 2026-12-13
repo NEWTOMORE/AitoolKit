@@ -21,6 +21,18 @@ from blender_client import is_blender_connected
 from computer_access.computer_manager import ComputerAccessManager
 from computer_access.intent_planner import plan_computer_actions
 from core.context_manager import build_incremental_summary, resolve_context
+from core.paths import (
+    BIN_DIR,
+    CONFIG_DIR,
+    DEFAULT_OUTPUT_DIR,
+    OLLAMA_MODEL_DIR,
+    REALESRGAN_EXE,
+    SD_CLI_EXE,
+    SD_MODEL_DIR,
+    SHARED_ENV_PYTHON as PYTHON_EXE,
+    TOOLS_DIR,
+    VOICE_MODEL_DIR,
+)
 from core.hardware_monitor import run_hardware_scan
 from core.inference_engine import (
     LLAMA_CLI_EXE,
@@ -86,18 +98,9 @@ except Exception:
     ImageGrab = None
     HAS_IMAGETK = False
 
-BIN_DIR = r"C:\AI_Toolkit\bin"
-TOOLS_DIR = r"C:\AI_Toolkit\tools"
-CONFIG_DIR = r"C:\AI_Toolkit\config"
 PROJECTS_FILE = os.path.join(CONFIG_DIR, "projects.json")
 ICON_PATH = os.path.join(CONFIG_DIR, "ai_toolkit.ico")
-PYTHON_EXE = r"C:\AI_Toolkit\tools\shared_env\Scripts\python.exe"
-SD_CLI_EXE = r"C:\AI_Toolkit\tools\sd_vulkan\sd-cli.exe"
-REALESRGAN_EXE = r"C:\AI_Toolkit\tools\realesrgan\realesrgan-ncnn-vulkan.exe"
-SD_MODEL_DIR = r"C:\AI_Toolkit\models\sd"
-OLLAMA_MODEL_DIR = r"C:\AI_Toolkit\models\ollama"
-VOICES_BIN = r"C:\AI_Toolkit\models\voice\voices-v1.0.bin"
-DEFAULT_OUTPUT_DIR = r"C:\Users\User X\Downloads"
+VOICES_BIN = os.path.join(VOICE_MODEL_DIR, "voices-v1.0.bin")
 
 HERETIC_URL = "https://huggingface.co/mradermacher/gemma-4-E4B-it-heretic-GGUF/resolve/main/gemma-4-E4B-it-heretic.Q4_K_M.gguf"
 HERETIC_PATH = os.path.join(OLLAMA_MODEL_DIR, "gemma-4-E4B-it-heretic.Q4_K_M.gguf")

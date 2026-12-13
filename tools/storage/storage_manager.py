@@ -12,9 +12,13 @@ import sqlite3
 import tempfile
 from typing import Iterator
 
-DEFAULT_MODEL_DIR = r"C:\AI_Toolkit\models\ollama"
-MODELS_ROOT_DIR = r"C:\AI_Toolkit\models"
-LEGACY_CONFIG_DIR = r"C:\AI_Toolkit\config"
+from core.paths import (
+    CONFIG_DIR as LEGACY_CONFIG_DIR,
+    DEFAULT_OUTPUT_DIR,
+    MODELS_ROOT_DIR,
+    OLLAMA_MODEL_DIR as DEFAULT_MODEL_DIR,
+    TOOLKIT_ROOT,
+)
 DEFAULT_MAX_STORAGE_BYTES = 20 * 1024 * 1024 * 1024  # 20 GiB AI model storage allowance
 
 
@@ -162,7 +166,7 @@ DEFAULT_SETTINGS: dict = {
     "agent_max_tool_calls": 10,
     "agent_max_time_s": 90,
     "research_depth": "standard",     # 'quick' | 'standard' | 'deep'
-    "approved_workspaces": [r"C:\AI_Toolkit", r"C:\Users\User X\Desktop\Local AI", r"C:\Users\User X\Downloads"],
+    "approved_workspaces": [TOOLKIT_ROOT, DEFAULT_OUTPUT_DIR],
     "blender_max_retries": 2,
 }
 
@@ -226,7 +230,7 @@ def get_storage_stats(model_path: str = "") -> dict:
     disk_total = 0
     disk_free = 0
     try:
-        du = shutil.disk_usage(r"C:\AI_Toolkit")
+        du = shutil.disk_usage(TOOLKIT_ROOT)
         disk_total, disk_free = du.total, du.free
     except OSError:
         pass

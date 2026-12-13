@@ -1,13 +1,14 @@
-"""Unified MCP server exposing local AI CLI specialists in C:\\AI_Toolkit."""
+"""Unified MCP server exposing local AI CLI specialists in AI_Toolkit."""
 
 import os
 import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mcp.server.fastmcp import FastMCP
+from core.paths import BIN_DIR, DEFAULT_OUTPUT_DIR as OUTPUT_DIR
 
 mcp = FastMCP("ai-toolkit")
-
-BIN_DIR = r"C:\AI_Toolkit\bin"
-OUTPUT_DIR = r"C:\Users\User X\Downloads"
 
 
 def _run_bat(script_name: str, args: list[str] | None = None) -> str:

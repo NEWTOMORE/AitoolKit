@@ -1,12 +1,13 @@
-"""Policy-compliant 2D image generator launcher inside C:\\AI_Toolkit\\tools\\shared_env."""
+"""Policy-compliant 2D image generator launcher inside tools\\shared_env."""
 
 import argparse
 from datetime import datetime
 import glob
 import os
+import sys
 
-MODEL_DIR = r"C:\AI_Toolkit\models\sd"
-OUTPUT_DIR = r"C:\Users\User X\Downloads"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from core.paths import DEFAULT_OUTPUT_DIR as OUTPUT_DIR, SD_MODEL_DIR as MODEL_DIR
 
 
 def find_local_model() -> str | None:

@@ -28,16 +28,15 @@ TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
+from core.paths import DEFAULT_OUTPUT_DIR as OUTPUT_DIR, VOICE_MODEL_DIR
 from fast_download import download_file
 
-VOICE_MODEL_DIR = r"C:\AI_Toolkit\models\voice"
 BN_MODEL_DIR = os.path.join(VOICE_MODEL_DIR, "indic_tiny_bengali")
 BN_REPO_ID = "sulabhkatiyar/indic-tiny-tts-bengali"
 KOKORO_MODEL_PATH = os.path.join(VOICE_MODEL_DIR, "kokoro-v1.0.int8.onnx")
 KOKORO_VOICES_PATH = os.path.join(VOICE_MODEL_DIR, "voices-v1.0.bin")
 KOKORO_MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx"
 KOKORO_VOICES_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
-OUTPUT_DIR = os.environ.get("AI_OUTPUT_DIR") or r"C:\Users\User X\Downloads"
 SAMPLE_RATE = 24000
 
 _BANGLA_RE = re.compile(r"[\u0980-\u09FF]")

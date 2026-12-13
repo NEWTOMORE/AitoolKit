@@ -46,3 +46,8 @@ config/projects.json
 .pytest_cache/
 .DS_Store
 Thumbs.db
+
+# Release Build Output
+dist/
+*.rar
+*.zip
